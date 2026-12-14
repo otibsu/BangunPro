@@ -70,3 +70,22 @@ Pertahankan schema proyek dan ID. Jangan hapus localStorage. Untuk perubahan fil
 - Layar penuh menggunakan overlay aplikasi agar tetap aktif saat mengedit; keluar melalui tombol atau Escape. 3D mendukung pinch dan scroll zoom.
 - Fitur belum mencakup model tekstur fotorealistik, pengujian akses ruang otomatis, struktur terverifikasi, atau AHSP resmi.
 - `npm test` menjalankan 21 unit test; browser test masih diblokir kebijakan lingkungan pengujian.
+
+## V1.2 — Smart RAB Engine
+
+**Pemasangan:** terapkan patch setelah V1.0 + V1.1. Ekspor cadangan JSON dari setiap proyek sebelum menimpa file. Salin isi ZIP ke root repositori dengan struktur folder tetap; commit dan deploy GitHub Pages. Tutup semua tab aplikasi lama sebelum membuka ulang supaya service worker lama dapat diganti. Penyimpanan lokal `bangunpro.projects.v1` dan schema proyek 1 tetap; `priceProfiles` diinisialisasi jika belum ada. Tidak perlu Firebase atau npm untuk menjalankan frontend. Jika menjalankan tes, gunakan Node.js 20+.
+
+### Cara menggunakan
+
+1. Pilih proyek, buka **Smart RAB**. Edit/tambah sumber daya (bahan, tenaga, alat). Harga merupakan harga per satuan dasar. Isi kemasan opsional hanya untuk pembulatan pembelian, bukan pengganda harga. Masukkan sumber, wilayah, tanggal dan pemasok.
+2. Buat profil harga wilayah setelah harga diperbarui; profil adalah salinan harga proyek aktif, bukan database harga pasar. Terapkan profil untuk harga dengan kode dan satuan cocok. Profil tersimpan per proyek; bukan sinkronisasi antarproyek atau antarperangkat.
+3. Pada AHSP, edit koefisien/rujukan atau tambah analisis custom. Biaya satuan langsung = jumlah koefisien × harga dasar per sumber daya. Item dengan harga yang belum ada tidak diberi nilai nol. Koefisien nol tidak digunakan. Untuk pekerjaan tambahan, pilih **Tambah pekerjaan manual** dari analisis, lalu masukkan volume dan kategori. Jangan menduplikasi pekerjaan otomatis. Data struktur, pondasi, rangka atap, dan instalasi harus berasal dari perencana.
+4. Buka RAB untuk melihat subtotal tercatat, overhead dan cadangan, serta rincian harga per satuan. Kategori manual yang telah diisi bukan bukti bahwa semua pekerjaan dalam kategori lengkap. Harga bawaan dan koefisien contoh **bukan** harga regional atau AHSP resmi. Rujukan metodologi (tidak menyertakan koefisien resmi): https://jdih.pu.go.id/detail-dokumen/PermenPUPR-nomor-8-tahun-2023-Pedoman-Penyusunan-Perkiraan-Biaya-Pekerjaan-Konstruksi-Bidang-Pekerjaan-Umum-dan-Perumahan-Rakyat . Periksa ketentuan dan sumber terbaru sebelum digunakan dalam proyek nyata.
+5. Simulasi penghematan: masukkan harga alternatif finishing dengan satuan dan spesifikasi setara. Hasil hanya membandingkan subtotal tercatat + overhead + cadangan. Tidak mengubah proyek atau struktur. Jika ada harga yang hilang, penghematan tidak dinyatakan pasti.
+6. Penawaran borongan: pilih biaya langsung tercatat, tenaga dari AHSP saja, atau modal input sendiri. Tambahkan biaya operasional yang belum dihitung. Markup = keuntungan/modal, margin = keuntungan/harga jual. Kalkulator tidak menambah overhead RAB lagi; pajak dan biaya yang belum diisi tidak tercakup. Borongan tenaga tidak memasukkan pekerjaan manual tanpa rincian tenaga. Penawaran belum final jika RAB belum lengkap.
+7. **Belanja material** dipisahkan dari tenaga dan peralatan. Kemasan pembelian dibulatkan ke atas. Harga pembelian dengan pembulatan bukan subtotal RAB; jangan menambahkan kedua angka sekaligus.
+8. **Excel (.xlsx)** menghasilkan workbook 6 sheet: Ringkasan, RAB, AHSP, Harga Dasar, Belanja, Tenaga dan Alat. Angka merupakan snapshot hasil hitung saat ekspor, bukan formula Excel yang dapat menghitung ulang; ubah harga pada aplikasi lalu ekspor kembali. Nilai tidak tersedia dibiarkan kosong. CSV dan JSON tetap tersedia. XLSX writer lokal tanpa CDN. Excel import belum tersedia.
+
+### Batasan V1.2
+
+Belum ada dataset resmi AHSP terverifikasi atau integrasi harga pasar live. Data contoh harus diganti dengan data proyek. Belum ada Firebase, kolaborasi, riwayat versi RAB formal atau kontrol kontrak. Profil hanya menyimpan harga, bukan salinan seluruh RAB. V1.1 masih menggunakan Three.js CDN + fallback Canvas; browser Android/iOS dan service worker belum teruji langsung di lingkungan ini. Hasil merupakan alat bantu estimasi, bukan pengesahan keamanan konstruksi. Lihat TEST-RESULTS.txt untuk pengujian aktual.
