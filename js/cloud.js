@@ -1,0 +1,17 @@
+import {firebaseConfig} from './firebase-config.js';
+import {importValid} from './storage.js';
+import {uid} from './model.js';
+const BASE='https://www.gstatic.com/firebasejs/10.12.5/';
+export const configured=()=>Boolean(firebaseConfig.apiKey&&firebaseConfig.authDomain&&firebaseConfig.projectId&&firebaseConfig.appId);
+let instance;
+export async function cloud(){if(!configured())throw Error('Isi js/firebase-config.js terlebih dahulu.');if(!instance)instance=(async()=>{const [app,a,f]=await Promise.all([import(BASE+'firebase-app.js'),import(BASE+'firebase-auth.js'),import(BASE+'firebase-firestore.js')]);const root=app.initializeApp(firebaseConfig),auth=a.getAuth(root),db=f.getFirestore(root);await auth.authStateReady();return {a,f,auth,db};})().catch(e=>{instance=null;throw e;});return instance;}
+export function role(doc,id){return doc.owner===id?'owner':Object.hasOwn(doc.members||{},id)&&doc.members[id]==='editor'?'editor':Object.hasOwn(doc.members||{},id)&&doc.members[id]==='viewer'?'viewer':null;}
+export function checkRevision(doc,rev,user){if(!['owner','editor'].includes(role(doc,user)))throw Error('Akun tidak memiliki izin mengubah proyek cloud.');if(doc.revision!==rev)throw Error('Konflik versi. Unduh revisi terbaru sebagai salinan sebelum melanjutkan.');}
+export function payload(p){if(!importValid(p))throw Error('Data proyek tidak valid.');const str=JSON.stringify(p);if(new TextEncoder().encode(str).length>400000)throw Error('Proyek melebihi batas 400 KB cloud. Ekspor JSON sebagai cadangan.');return str;}
+export function decode(doc){const p=JSON.parse(doc.payload);if(!importValid(p))throw Error('Data cloud tidak valid.');return p;}
+const ref=(c,id)=>{if(!/^[A-Za-z0-9_-]{8,128}$/.test(id))throw Error('ID cloud tidak valid.');return c.f.doc(c.db,'bangunproProjects',id);};
+const user=c=>{if(!c.auth.currentUser)throw Error('Masuk terlebih dahulu.');return c.auth.currentUser.uid;};
+export async function createCloud(c,p){const id=uid(),owner=user(c);await c.f.setDoc(ref(c,id),{owner,members:{},revision:1,payload:payload(p),updatedAt:c.f.serverTimestamp()});return {id,revision:1,role:'owner'};}
+export async function readCloud(c,id){user(c);const snap=await c.f.getDocFromServer(ref(c,id));if(!snap.exists())throw Error('Proyek cloud tidak ditemukan.');const doc=snap.data();return {id,revision:doc.revision,role:role(doc,user(c)),members:doc.members,project:decode(doc)};}
+export async function pushCloud(c,p,link){const value=payload(p),u=user(c);return c.f.runTransaction(c.db,async tx=>{const r=ref(c,link.id),s=await tx.get(r);if(!s.exists())throw Error('Proyek cloud tidak ditemukan.');const d=s.data();checkRevision(d,link.revision,u);tx.update(r,{payload:value,revision:d.revision+1,updatedAt:c.f.serverTimestamp()});return {...link,revision:d.revision+1,role:role(d,u)};});}
+export async function setMember(c,id,member,next){const u=user(c);if(!/^[A-Za-z0-9_-]{1,128}$/.test(member)||member===u||['__proto__','prototype','constructor'].includes(member)||!['editor','viewer','remove'].includes(next))throw Error('UID atau peran tidak valid.');return c.f.runTransaction(c.db,async tx=>{const r=ref(c,id),s=await tx.get(r);if(!s.exists()||s.data().owner!==u)throw Error('Hanya pemilik dapat mengelola anggota.');const d=s.data(),members={...d.members};if(next==='remove')delete members[member];else members[member]=next;if(Object.keys(members).length>30)throw Error('Maksimum 30 anggota.');tx.update(r,{members,revision:d.revision+1,updatedAt:c.f.serverTimestamp()});return d.revision+1;});}

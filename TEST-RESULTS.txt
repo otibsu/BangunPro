@@ -1,224 +1,297 @@
-BangunPro V1.2 — hasil pengujian aktual
+BangunPro V2.0 — hasil pengujian aktual
+Node: v22.16.0
 
+Perintah: npm test
 
-> bangunpro@1.2.0 test
+> bangunpro@2.0.0 test
 > node --test tests/*.test.js
 
 TAP version 13
 # Subtest: legacy project upgrade preserves existing design, costs and identity
 ok 1 - legacy project upgrade preserves existing design, costs and identity
   ---
-  duration_ms: 7.896182
+  duration_ms: 6.630014
   type: 'test'
   ...
 # Subtest: template 36 matches area and validates openings
 ok 2 - template 36 matches area and validates openings
   ---
-  duration_ms: 1.167364
+  duration_ms: 0.939028
   type: 'test'
   ...
 # Subtest: template 45 matches area and validates openings
 ok 3 - template 45 matches area and validates openings
   ---
-  duration_ms: 0.644527
+  duration_ms: 0.433576
   type: 'test'
   ...
 # Subtest: template 60 matches area and validates openings
 ok 4 - template 60 matches area and validates openings
   ---
-  duration_ms: 0.452774
+  duration_ms: 0.334902
   type: 'test'
   ...
 # Subtest: template 72 matches area and validates openings
 ok 5 - template 72 matches area and validates openings
   ---
-  duration_ms: 1.384002
+  duration_ms: 1.542785
   type: 'test'
   ...
 # Subtest: template cannot overwrite existing floor or exceed land
 ok 6 - template cannot overwrite existing floor or exceed land
   ---
-  duration_ms: 0.948012
+  duration_ms: 0.631547
   type: 'test'
   ...
 # Subtest: furniture rotation bounds, plan and geometry match; no change in RAB
 ok 7 - furniture rotation bounds, plan and geometry match; no change in RAB
   ---
-  duration_ms: 16.172284
+  duration_ms: 22.766757
   type: 'test'
   ...
 # Subtest: drag room changes location without changing RAB; reject overlapping drag
 ok 8 - drag room changes location without changing RAB; reject overlapping drag
   ---
-  duration_ms: 0.548445
+  duration_ms: 0.770862
   type: 'test'
   ...
 # Subtest: drag wall keeps openings attached and validates duplicate
 ok 9 - drag wall keeps openings attached and validates duplicate
   ---
-  duration_ms: 0.471482
+  duration_ms: 0.655642
   type: 'test'
   ...
 # Subtest: roof flat quantity matches projected roof faces
 ok 10 - roof flat quantity matches projected roof faces
   ---
-  duration_ms: 0.809368
+  duration_ms: 1.01497
   type: 'test'
   ...
 # Subtest: roof gable quantity matches projected roof faces
 ok 11 - roof gable quantity matches projected roof faces
   ---
-  duration_ms: 0.563167
+  duration_ms: 0.804881
   type: 'test'
   ...
 # Subtest: roof shed quantity matches projected roof faces
 ok 12 - roof shed quantity matches projected roof faces
   ---
-  duration_ms: 0.241855
+  duration_ms: 0.496399
   type: 'test'
   ...
 # Subtest: roof hip quantity matches projected roof faces
 ok 13 - roof hip quantity matches projected roof faces
   ---
-  duration_ms: 0.247013
+  duration_ms: 0.390764
   type: 'test'
   ...
 # Subtest: demo area and no invalid openings
 ok 14 - demo area and no invalid openings
   ---
-  duration_ms: 5.165154
+  duration_ms: 5.475489
   type: 'test'
   ...
 # Subtest: wall area subtracts openings once
 ok 15 - wall area subtracts openings once
   ---
-  duration_ms: 0.491302
+  duration_ms: 0.53167
   type: 'test'
   ...
 # Subtest: RAB updates with price and room dimensions
 ok 16 - RAB updates with price and room dimensions
   ---
-  duration_ms: 0.698295
+  duration_ms: 0.788467
   type: 'test'
   ...
 # Subtest: missing price is null, not zero
 ok 17 - missing price is null, not zero
   ---
-  duration_ms: 1.713766
+  duration_ms: 2.22746
   type: 'test'
   ...
 # Subtest: roof overhang not double counted across rooms
 ok 18 - roof overhang not double counted across rooms
   ---
-  duration_ms: 0.452624
+  duration_ms: 0.713357
   type: 'test'
   ...
 # Subtest: room overlap and reversed duplicate wall
 ok 19 - room overlap and reversed duplicate wall
   ---
-  duration_ms: 0.405505
+  duration_ms: 0.338437
   type: 'test'
   ...
 # Subtest: manual work and overhead applied once
 ok 20 - manual work and overhead applied once
   ---
-  duration_ms: 0.34718
+  duration_ms: 0.495097
   type: 'test'
   ...
 # Subtest: 3D model uses same room and wall segments
 ok 21 - 3D model uses same room and wall segments
   ---
-  duration_ms: 12.101191
+  duration_ms: 12.392635
+  type: 'test'
+  ...
+# Subtest: FS dependencies and parallel schedule
+ok 22 - FS dependencies and parallel schedule
+  ---
+  duration_ms: 2.135685
+  type: 'test'
+  ...
+# Subtest: reject cycle, missing predecessor, invalid date and actual
+ok 23 - reject cycle, missing predecessor, invalid date and actual
+  ---
+  duration_ms: 0.483049
+  type: 'test'
+  ...
+# Subtest: physical weighted progress and planned dates
+ok 24 - physical weighted progress and planned dates
+  ---
+  duration_ms: 1.977513
+  type: 'test'
+  ...
+# Subtest: baseline seed uses RAB recorded rows and preserves project
+ok 25 - baseline seed uses RAB recorded rows and preserves project
+  ---
+  duration_ms: 5.292932
+  type: 'test'
+  ...
+# Subtest: stock ledger refuses overdraft and separates units
+ok 26 - stock ledger refuses overdraft and separates units
+  ---
+  duration_ms: 0.405135
+  type: 'test'
+  ...
+# Subtest: stage simulation never modifies source
+ok 27 - stage simulation never modifies source
+  ---
+  duration_ms: 0.719186
+  type: 'test'
+  ...
+# Subtest: generated alternatives respect area, access and validation
+ok 28 - generated alternatives respect area, access and validation
+  ---
+  duration_ms: 3.316629
+  type: 'test'
+  ...
+# Subtest: generator rejects impossible requirements
+ok 29 - generator rejects impossible requirements
+  ---
+  duration_ms: 0.582265
+  type: 'test'
+  ...
+# Subtest: walk collision blocks walls, passes through door but not windows
+ok 30 - walk collision blocks walls, passes through door but not windows
+  ---
+  duration_ms: 1.048249
+  type: 'test'
+  ...
+# Subtest: cloud roles and optimistic revision checks (client helpers)
+ok 31 - cloud roles and optimistic revision checks (client helpers)
+  ---
+  duration_ms: 0.754327
+  type: 'test'
+  ...
+# Subtest: cloud payload roundtrip, malformed and oversized rejection
+ok 32 - cloud payload roundtrip, malformed and oversized rejection
+  ---
+  duration_ms: 4.218143
+  type: 'test'
+  ...
+# Subtest: legacy project planning optional; reject malformed planning on import
+ok 33 - legacy project planning optional; reject malformed planning on import
+  ---
+  duration_ms: 0.567994
   type: 'test'
   ...
 # Subtest: AHSP separates material, labor and equipment
-ok 22 - AHSP separates material, labor and equipment
+ok 34 - AHSP separates material, labor and equipment
   ---
-  duration_ms: 3.783245
+  duration_ms: 3.210073
   type: 'test'
   ...
 # Subtest: missing or empty coefficient cannot appear as free work
-ok 23 - missing or empty coefficient cannot appear as free work
+ok 35 - missing or empty coefficient cannot appear as free work
   ---
-  duration_ms: 0.282615
+  duration_ms: 0.286681
   type: 'test'
   ...
 # Subtest: custom linked manual work enters RAB, categories and resource totals
-ok 24 - custom linked manual work enters RAB, categories and resource totals
+ok 36 - custom linked manual work enters RAB, categories and resource totals
   ---
-  duration_ms: 0.821095
+  duration_ms: 0.864069
   type: 'test'
   ...
 # Subtest: linked recipe unit mismatch is explicitly missing
-ok 25 - linked recipe unit mismatch is explicitly missing
+ok 37 - linked recipe unit mismatch is explicitly missing
   ---
-  duration_ms: 0.221605
+  duration_ms: 0.197079
   type: 'test'
   ...
 # Subtest: absent automatic recipe is explicitly missing
-ok 26 - absent automatic recipe is explicitly missing
+ok 38 - absent automatic recipe is explicitly missing
   ---
-  duration_ms: 0.35437
+  duration_ms: 0.337976
   type: 'test'
   ...
 # Subtest: quote distinguishes markup and margin, avoids 100% margin
-ok 27 - quote distinguishes markup and margin, avoids 100% margin
+ok 39 - quote distinguishes markup and margin, avoids 100% margin
   ---
-  duration_ms: 0.254945
+  duration_ms: 0.311768
   type: 'test'
   ...
 # Subtest: regional profile is a snapshot and does not modify another project
-ok 28 - regional profile is a snapshot and does not modify another project
+ok 40 - regional profile is a snapshot and does not modify another project
   ---
-  duration_ms: 0.563747
+  duration_ms: 0.448799
   type: 'test'
   ...
 # Subtest: profile skips conflicting units and retains current catalog
-ok 29 - profile skips conflicting units and retains current catalog
+ok 41 - profile skips conflicting units and retains current catalog
   ---
-  duration_ms: 0.254554
+  duration_ms: 0.271568
   type: 'test'
   ...
 # Subtest: scenario is non-destructive and only allows finishing prices
-ok 30 - scenario is non-destructive and only allows finishing prices
+ok 42 - scenario is non-destructive and only allows finishing prices
   ---
-  duration_ms: 2.231677
+  duration_ms: 2.395677
   type: 'test'
   ...
 # Subtest: purchase rounds packaging without modifying RAB quantity
-ok 31 - purchase rounds packaging without modifying RAB quantity
+ok 43 - purchase rounds packaging without modifying RAB quantity
   ---
-  duration_ms: 0.805923
+  duration_ms: 0.809238
   type: 'test'
   ...
 # Subtest: report contains six sheets, numeric values and blank unknown cost
-ok 32 - report contains six sheets, numeric values and blank unknown cost
+ok 44 - report contains six sheets, numeric values and blank unknown cost
   ---
-  duration_ms: 7.364061
+  duration_ms: 6.186493
   type: 'test'
   ...
 # Subtest: UI markup safely escapes user-entered content
-ok 33 - UI markup safely escapes user-entered content
+ok 45 - UI markup safely escapes user-entered content
   ---
-  duration_ms: 26.02554
+  duration_ms: 19.839328
   type: 'test'
   ...
 # Subtest: legacy project import and new profile schema validation
-ok 34 - legacy project import and new profile schema validation
+ok 46 - legacy project import and new profile schema validation
   ---
-  duration_ms: 0.963555
+  duration_ms: 0.768468
   type: 'test'
   ...
-1..34
-# tests 34
+1..46
+# tests 46
 # suites 0
-# pass 34
+# pass 46
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 117.580177
+# duration_ms 200.981686
 
-Validasi workbook: openpyxl berhasil membuka 6 sheet; total numerik sama dengan engine; harga hilang kosong; teks mirip formula disimpan sebagai string; header beku A2.
-
-Pengujian browser: dicoba menjalankan tests/browser_test.py; navigasi ke https://bangunpro.example/ ditolak dengan net::ERR_BLOCKED_BY_ADMINISTRATOR. Tidak ada klaim lulus pengujian browser, WebGL, perangkat mobile, atau PWA.
+Pemeriksaan sintaks: node --check pada seluruh js/*.js dan sw.js lulus.
+Browser: Chromium via Playwright, origin contoh dan server lokal 127.0.0.1 — keduanya ERR_BLOCKED_BY_ADMINISTRATOR. Tidak ada hasil E2E, WebGL, PWA, Android/iOS atau uji Firebase live/emulator. Uji cloud hanya helper client (role, revision, payload).
