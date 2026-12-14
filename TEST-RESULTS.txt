@@ -1,0 +1,142 @@
+
+> bangunpro@1.1.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: legacy project upgrade preserves existing design, costs and identity
+ok 1 - legacy project upgrade preserves existing design, costs and identity
+  ---
+  duration_ms: 9.751499
+  type: 'test'
+  ...
+# Subtest: template 36 matches area and validates openings
+ok 2 - template 36 matches area and validates openings
+  ---
+  duration_ms: 1.449879
+  type: 'test'
+  ...
+# Subtest: template 45 matches area and validates openings
+ok 3 - template 45 matches area and validates openings
+  ---
+  duration_ms: 0.402191
+  type: 'test'
+  ...
+# Subtest: template 60 matches area and validates openings
+ok 4 - template 60 matches area and validates openings
+  ---
+  duration_ms: 0.450422
+  type: 'test'
+  ...
+# Subtest: template 72 matches area and validates openings
+ok 5 - template 72 matches area and validates openings
+  ---
+  duration_ms: 0.588975
+  type: 'test'
+  ...
+# Subtest: template cannot overwrite existing floor or exceed land
+ok 6 - template cannot overwrite existing floor or exceed land
+  ---
+  duration_ms: 1.122278
+  type: 'test'
+  ...
+# Subtest: furniture rotation bounds, plan and geometry match; no change in RAB
+ok 7 - furniture rotation bounds, plan and geometry match; no change in RAB
+  ---
+  duration_ms: 22.593947
+  type: 'test'
+  ...
+# Subtest: drag room changes location without changing RAB; reject overlapping drag
+ok 8 - drag room changes location without changing RAB; reject overlapping drag
+  ---
+  duration_ms: 0.556828
+  type: 'test'
+  ...
+# Subtest: drag wall keeps openings attached and validates duplicate
+ok 9 - drag wall keeps openings attached and validates duplicate
+  ---
+  duration_ms: 0.670234
+  type: 'test'
+  ...
+# Subtest: roof flat quantity matches projected roof faces
+ok 10 - roof flat quantity matches projected roof faces
+  ---
+  duration_ms: 1.081178
+  type: 'test'
+  ...
+# Subtest: roof gable quantity matches projected roof faces
+ok 11 - roof gable quantity matches projected roof faces
+  ---
+  duration_ms: 0.681571
+  type: 'test'
+  ...
+# Subtest: roof shed quantity matches projected roof faces
+ok 12 - roof shed quantity matches projected roof faces
+  ---
+  duration_ms: 0.20406
+  type: 'test'
+  ...
+# Subtest: roof hip quantity matches projected roof faces
+ok 13 - roof hip quantity matches projected roof faces
+  ---
+  duration_ms: 0.285249
+  type: 'test'
+  ...
+# Subtest: demo area and no invalid openings
+ok 14 - demo area and no invalid openings
+  ---
+  duration_ms: 8.647889
+  type: 'test'
+  ...
+# Subtest: wall area subtracts openings once
+ok 15 - wall area subtracts openings once
+  ---
+  duration_ms: 0.621683
+  type: 'test'
+  ...
+# Subtest: RAB updates with price and room dimensions
+ok 16 - RAB updates with price and room dimensions
+  ---
+  duration_ms: 0.595735
+  type: 'test'
+  ...
+# Subtest: missing price is null, not zero
+ok 17 - missing price is null, not zero
+  ---
+  duration_ms: 3.311753
+  type: 'test'
+  ...
+# Subtest: roof overhang not double counted across rooms
+ok 18 - roof overhang not double counted across rooms
+  ---
+  duration_ms: 0.495217
+  type: 'test'
+  ...
+# Subtest: room overlap and reversed duplicate wall
+ok 19 - room overlap and reversed duplicate wall
+  ---
+  duration_ms: 0.324566
+  type: 'test'
+  ...
+# Subtest: manual work and overhead applied once
+ok 20 - manual work and overhead applied once
+  ---
+  duration_ms: 0.299931
+  type: 'test'
+  ...
+# Subtest: 3D model uses same room and wall segments
+ok 21 - 3D model uses same room and wall segments
+  ---
+  duration_ms: 13.366348
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 149.877711
+
+Browser integration: attempted with Chromium / Playwright; navigation blocked (net::ERR_BLOCKED_BY_ADMINISTRATOR). No interactive device or WebGL verification claimed.
