@@ -1,3 +1,4 @@
+import {architectureValid} from './architecture.js';
 import {validPlanning} from './planning.js';
 import {furnitureValid,finishes,catalog} from './designer.js';
 const KEY='bangunpro.projects.v1';
@@ -22,7 +23,7 @@ const unique=items=>items.every(x=>x&&idOK(x.id))&&new Set(items.map(x=>x.id)).s
 export function importValid(p){try{
  if(!p||!['walls','rooms','prices','recipes','manual','expenses'].every(k=>Array.isArray(p[k])&&p[k].length<=5000))return false;
  if(p.walls.length>600||p.rooms.length>600||p.walls.some(w=>!w||!Array.isArray(w.openings)||w.openings.length>40)||p.furniture?.length>1000||p.priceProfiles?.length>100)return false;
- if(!legacyValid(p)||!idOK(p.id)||!textOK(p.name,200)||!textOK(p.location??'',500))return false;
+ if(!architectureValid(p)||!legacyValid(p)||!idOK(p.id)||!textOK(p.name,200)||!textOK(p.location??'',500))return false;
  if(![p.walls,p.rooms,p.prices,p.recipes,p.manual,p.expenses,p.furniture||[]].every(unique))return false;
  const floor=f=>Number.isInteger(f)&&f>=0&&f<p.floors;
  const inside=(x,y)=>finite(x,-1e-7,p.landW+1e-7)&&finite(y,-1e-7,p.landH+1e-7);

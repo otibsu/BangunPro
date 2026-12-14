@@ -121,3 +121,6 @@ V2.0 menambah implementasi inti dari tahap V1.3–V2.0, bukan penyelesaian selur
 
 ## V2.1
 Lihat [RELEASE-V2.1.md](RELEASE-V2.1.md) untuk catatan rilis, cara update, pemulihan, dan batasan.
+
+## V2.2
+Lihat [RELEASE-V2.2.md](RELEASE-V2.2.md) untuk modul Arsitektur lanjutan, cara penggunaan, dan batasan.

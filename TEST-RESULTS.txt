@@ -1,363 +1,425 @@
-BANGUNPRO V2.1 — Pengujian aktual
-v22.16.0
+
+> bangunpro@2.2.0 test
+> node --test tests/*.test.js
+
 TAP version 13
-# Subtest: legacy project upgrade preserves existing design, costs and identity
-ok 1 - legacy project upgrade preserves existing design, costs and identity
+# Subtest: legacy project retains original levels and import
+ok 1 - legacy project retains original levels and import
   ---
-  duration_ms: 8.361164
+  duration_ms: 4.639629
+  type: 'test'
+  ...
+# Subtest: custom height and slab drive upper floor geometry
+ok 2 - custom height and slab drive upper floor geometry
+  ---
+  duration_ms: 1.250468
+  type: 'test'
+  ...
+# Subtest: reject height cutting an opening and preserve walls
+ok 3 - reject height cutting an opening and preserve walls
+  ---
+  duration_ms: 0.316829
+  type: 'test'
+  ...
+# Subtest: structure dimensions, gross quantity, and unchanged RAB
+ok 4 - structure dimensions, gross quantity, and unchanged RAB
+  ---
+  duration_ms: 1.510894
+  type: 'test'
+  ...
+# Subtest: rotated footprint and negative foundation validate correctly
+ok 5 - rotated footprint and negative foundation validate correctly
+  ---
+  duration_ms: 0.27724
+  type: 'test'
+  ...
+# Subtest: stairs update with floor rise and last step reaches upper floor
+ok 6 - stairs update with floor rise and last step reaches upper floor
+  ---
+  duration_ms: 0.72386
+  type: 'test'
+  ...
+# Subtest: utility length and hidden architecture filter
+ok 7 - utility length and hidden architecture filter
+  ---
+  duration_ms: 0.982062
+  type: 'test'
+  ...
+# Subtest: import rejects malformed architecture and floor resize
+ok 8 - import rejects malformed architecture and floor resize
+  ---
+  duration_ms: 0.319543
+  type: 'test'
+  ...
+# Subtest: plan overlays, elevation SVG and façade color derive from model
+ok 9 - plan overlays, elevation SVG and façade color derive from model
+  ---
+  duration_ms: 23.576211
+  type: 'test'
+  ...
+# Subtest: construction stage hides new elements until appropriate stage
+ok 10 - construction stage hides new elements until appropriate stage
+  ---
+  duration_ms: 0.80544
+  type: 'test'
+  ...
+# Subtest: legacy project upgrade preserves existing design, costs and identity
+ok 11 - legacy project upgrade preserves existing design, costs and identity
+  ---
+  duration_ms: 6.335667
   type: 'test'
   ...
 # Subtest: template 36 matches area and validates openings
-ok 2 - template 36 matches area and validates openings
+ok 12 - template 36 matches area and validates openings
   ---
-  duration_ms: 1.015144
+  duration_ms: 0.79177
   type: 'test'
   ...
 # Subtest: template 45 matches area and validates openings
-ok 3 - template 45 matches area and validates openings
+ok 13 - template 45 matches area and validates openings
   ---
-  duration_ms: 0.417176
+  duration_ms: 0.502884
   type: 'test'
   ...
 # Subtest: template 60 matches area and validates openings
-ok 4 - template 60 matches area and validates openings
+ok 14 - template 60 matches area and validates openings
   ---
-  duration_ms: 2.209928
+  duration_ms: 1.249637
   type: 'test'
   ...
 # Subtest: template 72 matches area and validates openings
-ok 5 - template 72 matches area and validates openings
+ok 15 - template 72 matches area and validates openings
   ---
-  duration_ms: 0.393741
+  duration_ms: 0.415714
   type: 'test'
   ...
 # Subtest: template cannot overwrite existing floor or exceed land
-ok 6 - template cannot overwrite existing floor or exceed land
+ok 16 - template cannot overwrite existing floor or exceed land
   ---
-  duration_ms: 0.658138
+  duration_ms: 0.620056
   type: 'test'
   ...
 # Subtest: furniture rotation bounds, plan and geometry match; no change in RAB
-ok 7 - furniture rotation bounds, plan and geometry match; no change in RAB
+ok 17 - furniture rotation bounds, plan and geometry match; no change in RAB
   ---
-  duration_ms: 20.958963
+  duration_ms: 15.776183
   type: 'test'
   ...
 # Subtest: drag room changes location without changing RAB; reject overlapping drag
-ok 8 - drag room changes location without changing RAB; reject overlapping drag
+ok 18 - drag room changes location without changing RAB; reject overlapping drag
   ---
-  duration_ms: 0.78558
+  duration_ms: 0.576422
   type: 'test'
   ...
 # Subtest: drag wall keeps openings attached and validates duplicate
-ok 9 - drag wall keeps openings attached and validates duplicate
+ok 19 - drag wall keeps openings attached and validates duplicate
   ---
-  duration_ms: 0.744228
+  duration_ms: 0.482123
   type: 'test'
   ...
 # Subtest: roof flat quantity matches projected roof faces
-ok 10 - roof flat quantity matches projected roof faces
+ok 20 - roof flat quantity matches projected roof faces
   ---
-  duration_ms: 1.054473
+  duration_ms: 0.845359
   type: 'test'
   ...
 # Subtest: roof gable quantity matches projected roof faces
-ok 11 - roof gable quantity matches projected roof faces
+ok 21 - roof gable quantity matches projected roof faces
   ---
-  duration_ms: 0.976086
+  duration_ms: 0.410898
   type: 'test'
   ...
 # Subtest: roof shed quantity matches projected roof faces
-ok 12 - roof shed quantity matches projected roof faces
+ok 22 - roof shed quantity matches projected roof faces
   ---
-  duration_ms: 0.729575
+  duration_ms: 0.312583
   type: 'test'
   ...
 # Subtest: roof hip quantity matches projected roof faces
-ok 13 - roof hip quantity matches projected roof faces
+ok 23 - roof hip quantity matches projected roof faces
   ---
-  duration_ms: 0.285869
+  duration_ms: 0.369987
   type: 'test'
   ...
 # Subtest: demo area and no invalid openings
-ok 14 - demo area and no invalid openings
+ok 24 - demo area and no invalid openings
   ---
-  duration_ms: 5.540278
+  duration_ms: 4.028496
   type: 'test'
   ...
 # Subtest: wall area subtracts openings once
-ok 15 - wall area subtracts openings once
+ok 25 - wall area subtracts openings once
   ---
-  duration_ms: 0.475964
+  duration_ms: 0.330218
   type: 'test'
   ...
 # Subtest: RAB updates with price and room dimensions
-ok 16 - RAB updates with price and room dimensions
+ok 26 - RAB updates with price and room dimensions
   ---
-  duration_ms: 2.244681
+  duration_ms: 1.107698
   type: 'test'
   ...
 # Subtest: missing price is null, not zero
-ok 17 - missing price is null, not zero
+ok 27 - missing price is null, not zero
   ---
-  duration_ms: 1.092611
+  duration_ms: 0.62202
   type: 'test'
   ...
 # Subtest: roof overhang not double counted across rooms
-ok 18 - roof overhang not double counted across rooms
+ok 28 - roof overhang not double counted across rooms
   ---
-  duration_ms: 0.525259
+  duration_ms: 0.310479
   type: 'test'
   ...
 # Subtest: room overlap and reversed duplicate wall
-ok 19 - room overlap and reversed duplicate wall
+ok 29 - room overlap and reversed duplicate wall
   ---
-  duration_ms: 0.381864
+  duration_ms: 0.273034
   type: 'test'
   ...
 # Subtest: manual work and overhead applied once
-ok 20 - manual work and overhead applied once
+ok 30 - manual work and overhead applied once
   ---
-  duration_ms: 0.321272
+  duration_ms: 0.223931
   type: 'test'
   ...
 # Subtest: 3D model uses same room and wall segments
-ok 21 - 3D model uses same room and wall segments
+ok 31 - 3D model uses same room and wall segments
   ---
-  duration_ms: 18.145104
+  duration_ms: 10.256422
   type: 'test'
   ...
 # Subtest: FS dependencies and parallel schedule
-ok 22 - FS dependencies and parallel schedule
+ok 32 - FS dependencies and parallel schedule
   ---
-  duration_ms: 2.221615
+  duration_ms: 1.614156
   type: 'test'
   ...
 # Subtest: reject cycle, missing predecessor, invalid date and actual
-ok 23 - reject cycle, missing predecessor, invalid date and actual
+ok 33 - reject cycle, missing predecessor, invalid date and actual
   ---
-  duration_ms: 1.553282
+  duration_ms: 0.428714
   type: 'test'
   ...
 # Subtest: physical weighted progress and planned dates
-ok 24 - physical weighted progress and planned dates
+ok 34 - physical weighted progress and planned dates
   ---
-  duration_ms: 0.630006
+  duration_ms: 0.435744
   type: 'test'
   ...
 # Subtest: baseline seed uses RAB recorded rows and preserves project
-ok 25 - baseline seed uses RAB recorded rows and preserves project
+ok 35 - baseline seed uses RAB recorded rows and preserves project
   ---
-  duration_ms: 5.20162
+  duration_ms: 5.495675
   type: 'test'
   ...
 # Subtest: stock ledger refuses overdraft and separates units
-ok 26 - stock ledger refuses overdraft and separates units
+ok 36 - stock ledger refuses overdraft and separates units
   ---
-  duration_ms: 0.473011
+  duration_ms: 0.272853
   type: 'test'
   ...
 # Subtest: stage simulation never modifies source
-ok 27 - stage simulation never modifies source
+ok 37 - stage simulation never modifies source
   ---
-  duration_ms: 0.73283
+  duration_ms: 0.579096
   type: 'test'
   ...
 # Subtest: generated alternatives respect area, access and validation
-ok 28 - generated alternatives respect area, access and validation
+ok 38 - generated alternatives respect area, access and validation
   ---
-  duration_ms: 4.611744
+  duration_ms: 3.837744
   type: 'test'
   ...
 # Subtest: generator rejects impossible requirements
-ok 29 - generator rejects impossible requirements
+ok 39 - generator rejects impossible requirements
   ---
-  duration_ms: 0.606521
+  duration_ms: 0.553238
   type: 'test'
   ...
 # Subtest: walk collision blocks walls, passes through door but not windows
-ok 30 - walk collision blocks walls, passes through door but not windows
+ok 40 - walk collision blocks walls, passes through door but not windows
   ---
-  duration_ms: 1.091188
+  duration_ms: 1.138193
   type: 'test'
   ...
 # Subtest: cloud roles and optimistic revision checks (client helpers)
-ok 31 - cloud roles and optimistic revision checks (client helpers)
+ok 41 - cloud roles and optimistic revision checks (client helpers)
   ---
-  duration_ms: 1.594814
+  duration_ms: 1.283758
   type: 'test'
   ...
 # Subtest: cloud payload roundtrip, malformed and oversized rejection
-ok 32 - cloud payload roundtrip, malformed and oversized rejection
+ok 42 - cloud payload roundtrip, malformed and oversized rejection
   ---
-  duration_ms: 1.833593
+  duration_ms: 1.525035
   type: 'test'
   ...
 # Subtest: legacy project planning optional; reject malformed planning on import
-ok 33 - legacy project planning optional; reject malformed planning on import
+ok 43 - legacy project planning optional; reject malformed planning on import
   ---
-  duration_ms: 0.533521
+  duration_ms: 0.357749
   type: 'test'
   ...
 # Subtest: partial collinear duplicate rejected in both directions
-ok 34 - partial collinear duplicate rejected in both directions
+ok 44 - partial collinear duplicate rejected in both directions
   ---
-  duration_ms: 3.330731
+  duration_ms: 2.428711
   type: 'test'
   ...
 # Subtest: endpoint, cross, parallel offset and different floor allowed
-ok 35 - endpoint, cross, parallel offset and different floor allowed
+ok 45 - endpoint, cross, parallel offset and different floor allowed
   ---
-  duration_ms: 0.31949
+  duration_ms: 0.291691
   type: 'test'
   ...
 # Subtest: legacy overlapping walls marked incomplete
-ok 36 - legacy overlapping walls marked incomplete
+ok 46 - legacy overlapping walls marked incomplete
   ---
-  duration_ms: 3.496189
+  duration_ms: 2.130149
   type: 'test'
   ...
 # Subtest: invalid opening not subtracted from wall area
-ok 37 - invalid opening not subtracted from wall area
+ok 47 - invalid opening not subtracted from wall area
   ---
-  duration_ms: 0.230215
+  duration_ms: 0.160467
   type: 'test'
   ...
 # Subtest: backup roundtrip retains all project values
-ok 38 - backup roundtrip retains all project values
+ok 48 - backup roundtrip retains all project values
   ---
-  duration_ms: 3.521257
+  duration_ms: 2.154696
   type: 'test'
   ...
 # Subtest: restore copies with new IDs and never overwrites originals
-ok 39 - restore copies with new IDs and never overwrites originals
+ok 49 - restore copies with new IDs and never overwrites originals
   ---
-  duration_ms: 1.043546
+  duration_ms: 0.780113
   type: 'test'
   ...
 # Subtest: invalid backup envelope and duplicate project ID rejected
-ok 40 - invalid backup envelope and duplicate project ID rejected
+ok 50 - invalid backup envelope and duplicate project ID rejected
   ---
-  duration_ms: 1.360512
+  duration_ms: 0.876816
   type: 'test'
   ...
 # Subtest: malformed imported geometry, duplicate IDs, negative costs rejected
-ok 41 - malformed imported geometry, duplicate IDs, negative costs rejected
+ok 51 - malformed imported geometry, duplicate IDs, negative costs rejected
   ---
-  duration_ms: 2.588356
+  duration_ms: 7.089862
   type: 'test'
   ...
 # Subtest: invalid local data preserved; explicit recovery creates raw copy
-ok 42 - invalid local data preserved; explicit recovery creates raw copy
+ok 52 - invalid local data preserved; explicit recovery creates raw copy
   ---
-  duration_ms: 1.282135
+  duration_ms: 1.138383
   type: 'test'
   ...
 # Subtest: empty or malformed workspace cannot silently overwrite
-ok 43 - empty or malformed workspace cannot silently overwrite
+ok 53 - empty or malformed workspace cannot silently overwrite
   ---
-  duration_ms: 0.610146
+  duration_ms: 0.518928
   type: 'test'
   ...
 # Subtest: multi-tab stale write rejected and external data retained
-ok 44 - multi-tab stale write rejected and external data retained
+ok 54 - multi-tab stale write rejected and external data retained
   ---
-  duration_ms: 1.080502
+  duration_ms: 0.794575
   type: 'test'
   ...
 # Subtest: quota error preserves original stored data
-ok 45 - quota error preserves original stored data
+ok 55 - quota error preserves original stored data
   ---
-  duration_ms: 0.527512
+  duration_ms: 0.370688
   type: 'test'
   ...
 # Subtest: AHSP separates material, labor and equipment
-ok 46 - AHSP separates material, labor and equipment
+ok 56 - AHSP separates material, labor and equipment
   ---
-  duration_ms: 4.597412
+  duration_ms: 5.544567
   type: 'test'
   ...
 # Subtest: missing or empty coefficient cannot appear as free work
-ok 47 - missing or empty coefficient cannot appear as free work
+ok 57 - missing or empty coefficient cannot appear as free work
   ---
-  duration_ms: 0.431918
+  duration_ms: 0.582381
   type: 'test'
   ...
 # Subtest: custom linked manual work enters RAB, categories and resource totals
-ok 48 - custom linked manual work enters RAB, categories and resource totals
+ok 58 - custom linked manual work enters RAB, categories and resource totals
   ---
-  duration_ms: 1.176967
+  duration_ms: 1.28494
   type: 'test'
   ...
 # Subtest: linked recipe unit mismatch is explicitly missing
-ok 49 - linked recipe unit mismatch is explicitly missing
+ok 59 - linked recipe unit mismatch is explicitly missing
   ---
-  duration_ms: 0.310216
+  duration_ms: 0.192435
   type: 'test'
   ...
 # Subtest: absent automatic recipe is explicitly missing
-ok 50 - absent automatic recipe is explicitly missing
+ok 60 - absent automatic recipe is explicitly missing
   ---
-  duration_ms: 0.531838
+  duration_ms: 0.442855
   type: 'test'
   ...
 # Subtest: quote distinguishes markup and margin, avoids 100% margin
-ok 51 - quote distinguishes markup and margin, avoids 100% margin
+ok 61 - quote distinguishes markup and margin, avoids 100% margin
   ---
-  duration_ms: 0.361753
+  duration_ms: 0.422615
   type: 'test'
   ...
 # Subtest: regional profile is a snapshot and does not modify another project
-ok 52 - regional profile is a snapshot and does not modify another project
+ok 62 - regional profile is a snapshot and does not modify another project
   ---
-  duration_ms: 0.681042
+  duration_ms: 0.528952
   type: 'test'
   ...
 # Subtest: profile skips conflicting units and retains current catalog
-ok 53 - profile skips conflicting units and retains current catalog
+ok 63 - profile skips conflicting units and retains current catalog
   ---
-  duration_ms: 0.343596
+  duration_ms: 0.303499
   type: 'test'
   ...
 # Subtest: scenario is non-destructive and only allows finishing prices
-ok 54 - scenario is non-destructive and only allows finishing prices
+ok 64 - scenario is non-destructive and only allows finishing prices
   ---
-  duration_ms: 3.581958
+  duration_ms: 3.972473
   type: 'test'
   ...
 # Subtest: purchase rounds packaging without modifying RAB quantity
-ok 55 - purchase rounds packaging without modifying RAB quantity
+ok 65 - purchase rounds packaging without modifying RAB quantity
   ---
-  duration_ms: 1.105349
+  duration_ms: 1.354873
   type: 'test'
   ...
 # Subtest: report contains six sheets, numeric values and blank unknown cost
-ok 56 - report contains six sheets, numeric values and blank unknown cost
+ok 66 - report contains six sheets, numeric values and blank unknown cost
   ---
-  duration_ms: 13.142322
+  duration_ms: 10.781469
   type: 'test'
   ...
 # Subtest: UI markup safely escapes user-entered content
-ok 57 - UI markup safely escapes user-entered content
+ok 67 - UI markup safely escapes user-entered content
   ---
-  duration_ms: 24.772794
+  duration_ms: 27.327711
   type: 'test'
   ...
 # Subtest: legacy project import and new profile schema validation
-ok 58 - legacy project import and new profile schema validation
+ok 68 - legacy project import and new profile schema validation
   ---
-  duration_ms: 1.248414
+  duration_ms: 1.789015
   type: 'test'
   ...
-1..58
-# tests 58
+1..68
+# tests 68
 # suites 0
-# pass 58
+# pass 68
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 258.816869
+# duration_ms 237.529562
 
-Pemeriksaan sintaks: seluruh js/*.js dan sw.js lulus.
-Browser: percobaan gagal pada navigasi awal: net::ERR_BLOCKED_BY_ADMINISTRATOR. UI, WebGL, PWA, Android/iPhone, Firebase live belum terverifikasi.
+Syntax checks: PASS (all JS modules and sw.js)
+Browser: Chromium launch PASS; navigation BLOCKED_BY_ADMINISTRATOR (test origin and localhost). Browser scenario not executed.

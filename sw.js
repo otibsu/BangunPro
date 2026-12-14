@@ -1,6 +1,6 @@
 // Scope-specific cache: independent GitHub Pages repositories cannot delete each other's assets.
-const PREFIX='bangunpro:'+self.registration.scope+':',CACHE=PREFIX+'2.1.0';
-const ASSETS=['./','./index.html','./style.css','./js/app.js','./js/recovery.js','./js/planning.js','./js/workspace.js','./js/walkthrough.js','./js/cloud.js','./js/firebase-config.js','./js/rab-engine.js','./js/smart-rab.js','./js/report.js','./js/xlsx.js','./js/model.js','./js/designer.js','./js/plan.js','./js/storage.js','./js/view3d.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
+const PREFIX='bangunpro:'+self.registration.scope+':',CACHE=PREFIX+'2.2.0';
+const ASSETS=['./','./index.html','./style.css','./js/app.js','./js/architecture.js','./js/architecture-ui.js','./js/recovery.js','./js/planning.js','./js/workspace.js','./js/walkthrough.js','./js/cloud.js','./js/firebase-config.js','./js/rab-engine.js','./js/smart-rab.js','./js/report.js','./js/xlsx.js','./js/model.js','./js/designer.js','./js/plan.js','./js/storage.js','./js/view3d.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 const known=new Set(ASSETS.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(p=>new Request(p,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
