@@ -118,3 +118,6 @@ Referensi: https://firebase.google.com/docs/firestore/security/rules-conditions 
 
 ## Batas rilis
 V2.0 menambah implementasi inti dari tahap V1.3–V2.0, bukan penyelesaian seluruh persyaratan Master Prompt. Belum ada AHSP resmi terverifikasi, harga regional real-time, perhitungan struktur profesional, generator bebas/multi-lantai, desain BIM/CAD lengkap, kolaborasi realtime, role profesi granular, otomatisasi harga pemasok, dokumen teknis final, pengujian browser/perangkat dan uji Firestore nyata. Sistem masih alat simulasi/estimasi, bukan gambar kerja atau jaminan keselamatan dan biaya. Gunakan tenaga ahli untuk validasi konstruksi.
+
+## V2.1
+Lihat [RELEASE-V2.1.md](RELEASE-V2.1.md) untuk catatan rilis, cara update, pemulihan, dan batasan.
